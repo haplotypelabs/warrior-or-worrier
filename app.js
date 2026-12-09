@@ -149,7 +149,7 @@ function showPending() {
     notice(
       "wait",
       "Almost there",
-      "Your file just arrived. The Wallet is loading its calls, which takes a few seconds.",
+      "Your file just arrived. The Wallet is loading its calls.",
       h("p", { class: "muted" }, "Waiting ", clock),
     ),
     { steps: 2, note: "Loading your file" },

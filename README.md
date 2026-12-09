@@ -18,7 +18,7 @@ no backend and stores nothing.
 2. The button opens a Wallet window. A new visitor signs up, approves the page and drops in
    a 23andMe or AncestryDNA file. A returning visitor with a file just signs in.
 3. The page gets a short-lived token, kept in memory, and calls
-   `wallet.getSnps([rsid], {wait: true})`. A fresh upload answers in seconds.
+   `wallet.getSnps([rsid], {wait: true})`. A fresh upload answers within about a minute.
 
 The settings (environment, client ID, script URL) sit in one block at the top of `app.js`.
 
