@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warrior or Worrier?</title>
+  <meta name="description" content="Read your COMT rs4680 genotype from your Haplotype Wallet, on a static page with no backend.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d1a16'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' text-anchor='middle' fill='%23f6f1e7'%3EG/A%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-connected="no">
+  <a class="skip" href="#panel">Skip to the lookup</a>
+
+  <div class="callback" aria-live="polite">
+    <p>Finishing sign-in&hellip;</p>
+  </div>
+
+  <header class="masthead wrap">
+    <span class="brand"><span class="brand-mark" aria-hidden="true">G/A</span> Warrior or Worrier?</span>
+    <span class="masthead-note">A demo of the Haplotype Wallet button</span>
+  </header>
+
+  <main>
+    <div class="hero wrap">
+      <section class="intro" aria-labelledby="title">
+        <p class="eyebrow">COMT gene &middot; rs4680 &middot; codon 158</p>
+        <h1 id="title">
+          <span class="w-warrior">Warrior</span>
+          <span class="w-or">or</span>
+          <span class="w-worrier">Worrier?</span>
+        </h1>
+        <p class="lede">One letter in your COMT gene changes how fast your brain clears dopamine. Connect your DNA and see which letters you carry.</p>
+
+        <figure class="codon" aria-label="The G to A change at codon 158 swaps valine for methionine">
+          <div class="codon-row codon-row--warrior">
+            <span class="base base--hit">G</span><span class="base">T</span><span class="base">G</span>
+            <span class="aa"><b>Val</b> faster enzyme</span>
+          </div>
+          <div class="codon-row codon-row--worrier">
+            <span class="base base--hit">A</span><span class="base">T</span><span class="base">G</span>
+            <span class="aa"><b>Met</b> slower enzyme</span>
+          </div>
+          <figcaption>Codon 158 of COMT. You carry two copies, one from each parent.</figcaption>
+        </figure>
+
+        <p class="fineprint">For education and wellness only. Not medical advice.</p>
+      </section>
+
+      <section class="panel" id="panel" aria-labelledby="panel-title">
+        <div class="panel-head">
+          <h2 id="panel-title">Read your DNA</h2>
+          <span class="greeting" id="greeting" hidden></span>
+        </div>
+
+        <form id="lookup" class="lookup" novalidate>
+          <label for="rsid">SNP to read</label>
+          <div class="lookup-row">
+            <input id="rsid" name="rsid" value="rs4680" autocomplete="off" spellcheck="false"
+                   inputmode="text" aria-describedby="rsid-help" pattern="(rs)?[0-9]+">
+            <button id="read" class="btn" type="submit" hidden>Read</button>
+          </div>
+          <p id="rsid-help" class="chips">
+            <span>Try</span>
+            <button type="button" class="chip chip--featured" data-rsid="rs4680">rs4680 <small>COMT</small></button>
+            <button type="button" class="chip" data-rsid="rs762551">rs762551</button>
+            <button type="button" class="chip" data-rsid="rs1815739">rs1815739</button>
+          </p>
+        </form>
+
+        <div id="connect" class="connect">
+          <div id="connect-button" class="connect-button"></div>
+        </div>
+
+        <ol id="steps" class="steps" hidden>
+          <li data-step="wallet"><span class="step-label">Wallet window</span><span class="step-note">Sign in, consent, add a file if you're new</span></li>
+          <li data-step="file"><span class="step-label">File in your Wallet</span><span class="step-note"></span></li>
+          <li data-step="read"><span class="step-label">Reading rs4680</span><span class="step-note"></span></li>
+        </ol>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+
+        <p class="panel-foot">
+          <span class="mock-badge">Mock mode: no real Wallet, fake data</span>
+          <button type="button" class="start-over" onclick="location.reload()">Start over</button>
+        </p>
+      </section>
+    </div>
+
+    <section class="model wrap" aria-labelledby="model-title">
+      <h2 id="model-title"><span class="num">01</span> What the model says</h2>
+      <p class="section-lede">COMT is an enzyme that breaks down dopamine, mostly in the prefrontal cortex, the part of the brain behind planning and focus. rs4680 swaps one amino acid in it. The methionine version is less stable and does its job more slowly.</p>
+      <div class="model-grid">
+        <article class="type type--warrior">
+          <p class="type-gt">GG</p>
+          <h3>Warrior</h3>
+          <p class="type-protein">Val/Val</p>
+          <p>Faster dopamine clearance. Linked in some studies to steadier performance under stress and pain, and slightly weaker working memory at rest.</p>
+        </article>
+        <article class="type type--between">
+          <p class="type-gt">AG</p>
+          <h3>A bit of both</h3>
+          <p class="type-protein">Val/Met</p>
+          <p>One copy of each. The most common result: roughly half of people of European ancestry. Shares vary by ancestry.</p>
+        </article>
+        <article class="type type--worrier">
+          <p class="type-gt">AA</p>
+          <h3>Worrier</h3>
+          <p class="type-protein">Met/Met</p>
+          <p>Slower clearance, so more dopamine around. Linked in some studies to better memory and attention when calm, and more sensitivity to stress and pain.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="limits wrap" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title"><span class="num">02</span> What it does not say</h2>
+      <ul>
+        <li><b>It is not a diagnosis.</b> No genotype here means you have, or will get, any condition.</li>
+        <li><b>The effect is modest.</b> Large studies find small average differences, and many early findings did not hold up.</li>
+        <li><b>It depends on context.</b> Stress, sleep, age, sex, hormones and the task at hand all change how this gene plays out.</li>
+        <li><b>It is one gene among many.</b> Hundreds of genes and your whole life shape how you handle pressure. A label from one letter is a conversation starter, not a personality.</li>
+      </ul>
+      <p class="fineprint">This page is for education and wellness. It is not medical advice. Talk to a doctor or a genetic counselor about health questions.</p>
+    </section>
+
+    <section class="how wrap" aria-labelledby="how-title">
+      <h2 id="how-title"><span class="num">03</span> How this page works</h2>
+      <div class="how-grid">
+        <ol class="how-steps">
+          <li><b>No backend.</b> This is one static HTML page on GitHub Pages. It has no server and stores nothing.</li>
+          <li><b>The button opens your Wallet.</b> You sign in or sign up, approve this page, and add a raw DNA file if your Wallet is empty. That all happens on the Wallet's own site.</li>
+          <li><b>One SNP, on request.</b> The page gets a short-lived key, kept in memory only, and asks the Wallet for the one rsID you chose. Reload the page and the key is gone.</li>
+        </ol>
+<pre class="code" aria-label="The integration code"><code>&lt;script src="https://www.haplotype.ai/connect/v1.js"&gt;&lt;/script&gt;
+
+HaplotypeConnect.button("#dna", {
+  clientId: "client_...",
+  require: "uploaded",
+  scopes: ["samples:read", "variants:read"],
+  onConnect: async (wallet) =&gt; {
+    const r = await wallet.getSnps(["rs4680"], {wait: true});
+  },
+});</code></pre>
+      </div>
+      <p><a href="https://www.haplotype.ai/developers/connect-js/">Add the button to your own page</a></p>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>Open source under the MIT license. <a href="https://github.com/haplotypelabs/warrior-or-worrier">Source on GitHub</a>.</p>
+    <p>DNA access by <a href="https://www.haplotype.ai/">Haplotype Wallet</a>.</p>
+  </footer>
+</body>
+</html>
