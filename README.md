@@ -20,7 +20,8 @@ no backend and stores nothing.
 3. The page gets a short-lived token, kept in memory, and calls
    `wallet.getSnps([rsid], {wait: true})`. A fresh upload answers within about a minute.
 
-The settings (environment, client ID, script URL) sit in one block at the top of `app.js`.
+The settings (client ID, script URL) sit in one block at the top of `app.js`. The page uses
+the production Wallet. Add `?env=stage` to use the stage Wallet instead.
 
 To add the button to your own page, see the developer docs:
 https://www.haplotype.ai/developers/connect-js/

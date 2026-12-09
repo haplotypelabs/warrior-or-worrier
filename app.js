@@ -1,7 +1,8 @@
 // Warrior or Worrier: reads one SNP through the Haplotype Wallet connect.js button.
 
-// ---- Config: switch ENV to "prod" once the prod client ID is filled in. ----
-const ENV = "stage";
+// ---- Config: prod by default, ?env=stage for the stage Wallet. ----
+const ENV =
+  new URLSearchParams(location.search).get("env") === "stage" ? "stage" : "prod";
 const SETTINGS = {
   stage: {
     script: "https://stage.haplotype.ai/connect/v1.js",
@@ -10,7 +11,7 @@ const SETTINGS = {
   },
   prod: {
     script: "https://www.haplotype.ai/connect/v1.js",
-    clientId: "", // the prod public app's client ID
+    clientId: "client_01M9CWS786A1QE3XE4BSAKD68E",
     wallet: "https://www.haplotype.ai",
   },
 }[ENV];
